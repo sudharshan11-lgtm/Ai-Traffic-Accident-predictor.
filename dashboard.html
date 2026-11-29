@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - AI Traffic Safety</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .dashboard {
+            padding: 30px 6%;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, #101c35, #075985);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        .stat-card h3 {
+            color: #075985;
+            margin-bottom: 15px;
+        }
+
+        .stat-card p {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .action-section {
+            margin-top: 35px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            background: #075985;
+            color: white;
+            padding: 14px 25px;
+            text-decoration: none;
+            border-radius: 7px;
+            margin-top: 15px;
+        }
+
+        .logout {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🚦 AI Traffic Safety</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <button class="logout" onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <section class="welcome">
+        <h1>Welcome, <span id="userName">User</span>! 👋</h1>
+        <p>Welcome to your AI Traffic Accident Prediction Dashboard.</p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>🚗 Traffic Monitoring</h3>
+            <p>Active</p>
+            <small>Dashboard status</small>
+        </div>
+
+        <div class="stat-card">
+            <h3>🤖 AI System</h3>
+            <p>Ready</p>
+            <small>Prediction module status</small>
+        </div>
+
+        <div class="stat-card">
+            <h3>🛡️ Safety</h3>
+            <p>Enabled</p>
+            <small>Road safety monitoring</small>
+        </div>
+
+    </section>
+
+    <section class="action-section">
+        <h2>Accident Risk Prediction</h2>
+
+        <p>
+            Check the potential accident risk using our
+            upcoming AI prediction module.
+        </p>
+
+        <a href="prediction.html" class="action-btn">
+            Check Accident Risk →
+        </a>
+    </section>
+
+    <section class="action-section">
+        <h2>About This System</h2>
+
+        <p>
+            Our project uses Artificial Intelligence,
+            Machine Learning and traffic data analysis
+            to help identify potential road accident risks.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>AI Traffic Accident Prediction System</p>
+    <p>Developed by Manikanta</p>
+</footer>
+
+<script>
+    const user = JSON.parse(
+        localStorage.getItem("loggedInUser")
+    );
+
+    if (!user) {
+        window.location.href = "login.html";
+    } else {
+        document.getElementById("userName").textContent = user.name;
+    }
+
+    function logout() {
+        localStorage.removeItem("loggedInUser");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

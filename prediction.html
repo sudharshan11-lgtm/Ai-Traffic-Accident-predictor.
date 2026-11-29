@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Accident Prediction</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .prediction-container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        .prediction-container h1 {
+            text-align: center;
+            color: #075985;
+            margin-bottom: 25px;
+        }
+
+        .prediction-container label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .prediction-container input,
+        .prediction-container select {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .prediction-container button {
+            width: 100%;
+            padding: 15px;
+            background: #075985;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            margin-top: 25px;
+            font-size: 17px;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .low {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🚦 AI Traffic Safety</h2>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<div class="prediction-container">
+
+    <h1>🤖 Accident Risk Prediction</h1>
+
+    <form id="predictionForm">
+
+        <label>Weather Condition</label>
+        <select id="weather" required>
+            <option value="">Select Weather</option>
+            <option value="0">Clear</option>
+            <option value="1">Rainy</option>
+            <option value="2">Foggy</option>
+        </select>
+
+        <label>Road Condition</label>
+        <select id="road" required>
+            <option value="">Select Road Condition</option>
+            <option value="0">Dry</option>
+            <option value="1">Wet</option>
+            <option value="2">Damaged</option>
+        </select>
+
+        <label>Traffic Level</label>
+        <select id="traffic" required>
+            <option value="">Select Traffic Level</option>
+            <option value="0">Low</option>
+            <option value="1">Medium</option>
+            <option value="2">High</option>
+        </select>
+
+        <label>Vehicle Speed (km/h)</label>
+        <input type="number" id="speed"
+            min="0" max="250" placeholder="Enter speed" required>
+
+        <label>Visibility (meters)</label>
+        <input type="number" id="visibility"
+            min="0" max="10000" placeholder="Enter visibility" required>
+
+        <button type="submit">Predict Accident Risk</button>
+
+    </form>
+
+    <div id="result"></div>
+
+    <p style="margin-top:20px; font-size:13px; color:#777;">
+        Note: This is a demonstration based on sample rules,
+        not a trained AI/ML prediction. Always follow road safety rules.
+    </p>
+
+</div>
+
+<script>
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (!user) {
+        window.location.href = "login.html";
+    }
+
+    document.getElementById("predictionForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const weather = Number(document.getElementById("weather").value);
+        const road = Number(document.getElementById("road").value);
+        const traffic = Number(document.getElementById("traffic").value);
+        const speed = Number(document.getElementById("speed").value);
+        const visibility = Number(document.getElementById("visibility").value);
+
+        let score = 0;
+
+        if (weather === 1) score += 2;
+        if (weather === 2) score += 3;
+
+        if (road === 1) score += 2;
+        if (road === 2) score += 3;
+
+        if (traffic === 1) score += 1;
+        if (traffic === 2) score += 2;
+
+        if (speed > 100) score += 3;
+        else if (speed > 60) score += 1;
+
+        if (visibility < 200) score += 3;
+        else if (visibility < 500) score += 2;
+
+        let risk, message, cssClass;
+
+        if (score >= 8) {
+            risk = "HIGH RISK";
+            message = "Extra caution required. Reduce speed and avoid unnecessary travel.";
+            cssClass = "high";
+        } else if (score >= 4) {
+            risk = "MEDIUM RISK";
+            message = "Drive carefully and maintain a safe distance.";
+            cssClass = "medium";
+        } else {
+            risk = "LOW RISK";
+            message = "Conditions appear relatively favorable. Continue driving safely.";
+            cssClass = "low";
+        }
+
+        const result = document.getElementById("result");
+
+        result.className = cssClass;
+        result.style.display = "block";
+
+        result.innerHTML = `
+            <h2>${risk}</h2>
+            <p>${message}</p>
+            <p>Demo Risk Score: ${score}/13</p>
+        `;
+    });
+</script>
+
+</body>
+</html>

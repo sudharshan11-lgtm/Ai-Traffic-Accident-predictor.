@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-container {
+            padding: 30px 6%;
+        }
+
+        .admin-header {
+            background: #101c35;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        .admin-card h3 {
+            color: #075985;
+            margin-bottom: 15px;
+        }
+
+        .admin-card p {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .users-section {
+            background: white;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 400px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #075985;
+            color: white;
+        }
+
+        .admin-btn {
+            padding: 10px 18px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🚦 Admin Panel</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <button class="admin-btn" onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<main class="admin-container">
+
+    <section class="admin-header">
+        <h1>Welcome Administrator 👨‍💻</h1>
+        <p>AI Traffic Accident Prediction Management System</p>
+    </section>
+
+    <section class="admin-stats">
+
+        <div class="admin-card">
+            <h3>👥 Total Users</h3>
+            <p id="totalUsers">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>🤖 AI System</h3>
+            <p class="status">Demo</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>🛡️ System Status</h3>
+            <p class="status">Active</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>📊 Predictions</h3>
+            <p>0</p>
+        </div>
+
+    </section>
+
+    <section class="users-section">
+
+        <h2>Registered Users</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+
+            <tbody id="usersTable"></tbody>
+        </table>
+
+        <p id="emptyMessage" style="margin-top:20px;"></p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>AI Traffic Accident Prediction System</p>
+    <p>Admin Dashboard - Demo Version</p>
+</footer>
+
+<script>
+    // Demo admin access only.
+    // Real admin authentication will be implemented
+    // through the Node.js backend.
+
+    const admin = localStorage.getItem("adminLoggedIn");
+
+    if (admin !== "true") {
+        alert("Please login as administrator.");
+        window.location.href = "login.html";
+    }
+
+    function loadUsers() {
+        const users = JSON.parse(
+            localStorage.getItem("users")
+        ) || [];
+
+        document.getElementById("totalUsers").textContent =
+            users.length;
+
+        const table = document.getElementById("usersTable");
+        const empty = document.getElementById("emptyMessage");
+
+        table.innerHTML = "";
+
+        if (users.length === 0) {
+            empty.textContent = "No registered users found.";
+            return;
+        }
+
+        empty.textContent = "";
+
+        users.forEach((user, index) => {
+            const row = document.createElement("tr");
+
+            [index + 1, user.name, user.email].forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            table.appendChild(row);
+        });
+    }
+
+    function logout() {
+        localStorage.removeItem("adminLoggedIn");
+        window.location.href = "login.html";
+    }
+
+    loadUsers();
+</script>
+
+</body>
+</html>
